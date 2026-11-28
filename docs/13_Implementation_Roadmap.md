@@ -3,127 +3,143 @@
 | Attribute | Details |
 |---|---|
 | **Document ID** | `DOC-13` |
-| **Version** | `1.0.0` |
+| **Version** | `2.0.0` |
 | **Project Title** | Multi-Agent AI Software Development Life Cycle |
 | **Reference Baseline** | `Report SPI-1.pdf` (Weeks 1–10 Diary, §7–§9), `Sponfership-Letter.jpeg` |
+| **Hard Delivery Deadline** | **30 December 2026** (Accelerated 4-Week High-Velocity Sprint) |
 | **Primary Owner** | All Team Members — Group No. 35 |
 
 ---
 
-## 1. Academic Timeline Continuity (Semester 5 $\rightarrow$ Semester 6)
+## 1. Academic Timeline & Hard Deadline (30 December 2026)
 
-This Final Year project spans two consecutive semesters of the **Diploma in Computer Engineering (Academic Year 2026–2027)** at Vidyavardhini's Bhausaheb Vartak Polytechnic, under industry mentorship from **Talakunchi Networks Private Limited**:
+This Final Year Capstone Project is scheduled for completion and formal submission on **30 December 2026**:
 
-- **Semester 5 (`SPI - 315003`, August 2026 – November 2026) — COMPLETED:**
-  - Group formation, topic selection, and industry sponsorship confirmation (`Sponfership-Letter.jpeg`, 28 Sept 2026).
-  - Literature survey covering MetaGPT, CrewAI, AutoGen/AG2, LangGraph, SWE-bench, SWE-agent, and NIST AI RMF (`Report SPI-1.pdf` §2, §14).
-  - Problem formulation, project synopsis, SRS baseline, system architecture diagrams (`Architecture.jpeg`, `Workflow.jpeg`), hardware/software planning, resource allocation, and project diary Weeks 1–10.
-  - Deep technical documentation suite (`docs/01` through `docs/14`, Nov 2026).
-- **Semester 6 (Final Year Capstone Implementation, December 2026 – March 2027) — THIS ROADMAP:**
-  - Full engineering implementation, Rust+Docker sandbox hardening, Next.js dashboard construction, controlled scenario evaluation, mentor sign-off, and final MSBTE capstone submission by **30 March 2027**.
-  - *(Administrative Note: The sponsorship letter dated 28 Sept 2026 states `17 August 2026 – 30 March 2026`; within the 2026–2027 academic calendar, `30 March 2026` is a clerical year typo for **`30 March 2027`**.)*
+- **Semester 5 Initiation & Foundation (August 2026 – November 2026) — COMPLETED:**
+  - Topic selection, industry mentorship confirmation from **Talakunchi Networks Private Limited** (`Sponfership-Letter.jpeg`, 28 Sept 2026).
+  - Literature survey (MetaGPT, CrewAI, AutoGen/AG2, LangGraph, SWE-bench, NIST AI RMF).
+  - Problem formulation, synopsis approval, SRS baseline, system architecture, hardware/software planning, and comprehensive engineering documentation (`docs/01`–`docs/15`).
+- **High-Velocity Capstone Implementation Sprint (December 1 – December 30, 2026) — THIS ROADMAP:**
+  - To meet the **30 December 2026** final project deadline, all development, integration, controlled evaluation, and final documentation are executed across **four intensive 7-day sprints**, ending with full system freeze and capstone defense readiness on **30 December 2026**.
 
 ---
 
-## 2. Semester 6 Visual Roadmap (Dec 2026 – Mar 2027)
+## 2. 4-Week Sprint Schedule to 30 December 2026
 
 ```mermaid
 flowchart LR
-    P1["Phase 1: Dec 1 - Dec 20, 2026\nFoundation, Postgres, Auth &\nRust Sandbox Runner"]
-    P2["Phase 2: Dec 21, 2026 - Jan 15, 2027\nLangGraph StateGraph, LiteLLM &\nUpstream Agents 1-3 + Gates 1-4"]
-    P3["Phase 3: Jan 16 - Feb 10, 2027\nDAG Scheduler, Agents 4-6,\nSandbox Exec & HITL Gate 7"]
-    P4["Phase 4: Feb 11 - Feb 28, 2027\nNext.js Dashboard, WebSockets,\nTraceability & Approval UI"]
-    P5["Phase 5: Mar 1 - Mar 18, 2027\nIntegration Testing, Benchmarks\nEVAL-A..D & Sponsor Review"]
-    P6["Phase 6: Mar 19 - Mar 30, 2027\nFinal Polish, Black Book Report\n& Capstone Viva Defense"]
+    S1["Sprint 1: Dec 1 - Dec 7\nCore Infrastructure, DB,\nAuth & Rust Sandbox Runner"]
+    S2["Sprint 2: Dec 8 - Dec 15\nLangGraph StateGraph, LiteLLM,\nAgents 1-3 & Gates 1-4"]
+    S3["Sprint 3: Dec 16 - Dec 22\nAgents 4-6, Sandbox Exec,\nNext.js UI & WebSockets"]
+    S4["Sprint 4: Dec 23 - Dec 28\nFull E2E Integration, Benchmarks\nEVAL-A..D & Sponsor Review"]
+    SF["Final Delivery: Dec 29 - Dec 30\nCode Freeze, Final Black Book\n& Capstone Viva Submission"]
 
-    P1 --> P2 --> P3 --> P4 --> P5 --> P6
+    S1 --> S2 --> S3 --> S4 --> SF
 ```
 
 ---
 
-## 3. Detailed Phase Breakdown & Milestones
+## 3. Sprint Breakdown, Ownership & Deliverables
 
-### Phase 1: Core Infrastructure & Rust Sandbox Foundation (Dec 1 – Dec 20, 2026)
+### Sprint 1: Core Substrates, PostgreSQL & Rust Sandbox (Dec 1 – Dec 7, 2026)
+- **Primary Focus:** Establish monorepo plumbing, relational schemas, JWT authentication, and isolated Docker container execution.
 - **Deliverables:**
-  - Initialize monorepo layout (`backend/`, `sandbox-runner/`, `frontend/`, `docker/`, `evals/`).
-  - Configure `docker-compose.yml` with PostgreSQL 16 + Alembic initial schema migration (`users`, `projects`, `project_runs`, `artefacts`, `traceability_links`, `audit_logs`, etc.).
-  - Implement FastAPI core app, health endpoints, JWT authentication (`/api/v1/auth/*`), and project CRUD APIs.
-  - Build Rust `sdlc-sandboxd` daemon (`tokio` + `bollard`) with path canonicalizer, allowlist validator, cgroup limits, and timeout enforcement.
-  - Build pre-warmed offline Docker images (`sdlc/sandbox-python:3.11` and `sdlc/sandbox-rust:1.80`).
-- **Exit Milestone (`M1`):** FastAPI creates authenticated project + Git workspace, and Rust `sdlc-sandboxd` successfully executes an isolated Python `pytest` and Rust `cargo test` inside ephemeral `--network=none` containers.
-
-### Phase 2: LangGraph Orchestrator, LLM Layer & Upstream Agents 1–3 (Dec 21, 2026 – Jan 15, 2027)
-- **Deliverables:**
-  - Implement LangChain / LiteLLM multi-provider router (Gemini, OpenAI, Claude, Ollama) with fallback and `llm_invocations` telemetry logging.
-  - Configure LangGraph `StateGraph` + `AsyncPostgresSaver` checkpointing (`SDLCState`).
-  - Implement Git Artefact Repository manager (versioning, SHA-256 hashing, unified diffs) + `traceability_links` ingestion.
-  - Implement **Agent 1 (Business Analysis)**, **Agent 2 (Requirements Engineering)**, and **Agent 3 (Solution Architecture)** with strict Pydantic schemas.
-  - Implement deterministic **Validation Gates 1–4** (schema checks, `GOAL -> REQ -> ADR -> TASK` linkage validation, acyclic DAG check).
-- **Exit Milestone (`M2`):** Submitting a Product Vision produces verified, versioned BRD, SRS, Architecture Doc, OpenAPI contracts, ADRs, and acyclic `TASK-*` work items persisted in PostgreSQL + Git.
-
-### Phase 3: Downstream Execution, Rework Loops & Release (Jan 16 – Feb 10, 2027)
-- **Deliverables:**
-  - Implement `schedule_next_task` topological work-item scheduler.
-  - Implement **Agent 4 (Implementation & Integration)** generating Python/Rust code and committing per task via Git Tool Gateway.
-  - Implement **Gate 5** (build, `ruff`/`clippy`, secret scanner, unit sanity inside Rust sandbox).
-  - Implement **Agent 5 (Quality Engineering)** deriving `TC-*` suites from SRS acceptance criteria, executing tests in clean Docker containers, and emitting `VerificationEvidence` + `DefectReport`.
-  - Implement **Gate 6** conditional rework loops (Code Defect $\rightarrow$ Implementation; Design Defect $\rightarrow$ Architecture; max retries escalation).
-  - Implement LangGraph `interrupt()` **Gate 7 (Human Approval)** and **Agent 6 (Release & DevOps)** packaging + smoke verification.
-- **Exit Milestone (`M3`):** Complete CLI/API end-to-end run from Vision through Human Approval to verified Release Package, including passing automated Gate 6 rework test.
-
-### Phase 4: Next.js Observability Dashboard & Live Streaming (Feb 11 – Feb 28, 2027)
-- **Deliverables:**
-  - Scaffold Next.js + TypeScript + Tailwind CSS + shadcn/ui application with JWT login/session flow.
-  - Build FastAPI WebSocket event broker (`/ws/projects/{id}`) with replay support (`since_seq`).
-  - Build **Project Dashboard & Creation Wizard**, **7-Phase Pipeline Monitor**, **Artefact Explorer & Version Diff Viewer**, **Interactive Traceability Linked-Chain Matrix**, **Live Execution Log Terminal**, and **Gate 7 Human Approval Console**.
-  - Write Vitest component unit tests for UI state and rendering.
-- **Exit Milestone (`M4`):** Full-stack visual walkthrough demonstrating live execution streaming, artefact inspection, traceability exploration, and interactive Go/No-Go approval from browser UI.
-
-### Phase 5: Integration Testing, Controlled Evaluation & Sponsor Review (Mar 1 – Mar 18, 2027)
-- **Deliverables:**
-  - Complete full pytest + cargo test + Vitest automated test suite and sandbox security containment suite.
-  - Execute controlled benchmark evaluations **EVAL-A** (Customer Feedback), **EVAL-B** (Auth & Product Catalog CRUD), **EVAL-C** (Rust + Python Memory-Safe Analyzer), and **EVAL-D** (Defect Rework Injection).
-  - Run A/B baseline comparison (Manual Disconnected AI Chat vs. Platform) and compute LCR, TCov, TCR, CER, resource RSS, and cost metrics.
-  - Conduct formal industry review demonstration with **Talakunchi Networks Private Limited** mentor.
-- **Exit Milestone (`M5`):** Signed benchmark results table, zero critical defects, and industry sponsor feedback incorporated.
-
-### Phase 6: Final Polish, Academic Report & Defense (Mar 19 – Mar 30, 2027)
-- **Deliverables:**
-  - Freeze codebase (`v1.0.0` release tag), verify clean `docker compose up` reproducibility on fresh machine.
-  - Compile Final Year Project Report ("Black Book") incorporating architecture diagrams, code walkthroughs, test outputs, and empirical KPI analysis.
-  - Prepare live demonstration script (plus recorded fallback video) and defend Capstone Viva before MSBTE/Polytechnic evaluators.
-- **Exit Milestone (`M6`):** Final Year Capstone Project successfully submitted and defended by **30 March 2027**.
+  - Initialize monorepo directory layout (`backend/`, `sandbox-runner/`, `frontend/`, `docker/`, `evals/`).
+  - Deploy `docker-compose.yml` with PostgreSQL 16 + Alembic initial migration for all 14 tables (`projects`, `artefacts`, `traceability_links`, `audit_logs`, etc.).
+  - Implement FastAPI `/api/v1/auth/*` (JWT access/refresh tokens + password hashing) and project CRUD endpoints.
+  - Implement compiled Rust `sdlc-sandboxd` daemon (`tokio` + `bollard`) with path canonicalizer, command allowlist, memory/CPU cgroup bounds, and timeout killers.
+  - Build pre-warmed offline sandbox images (`sdlc/sandbox-python:3.11` and `sdlc/sandbox-rust:1.80`).
+- **Exit Milestone (`M1` — Target: Dec 7, 2026):**
+  - Authenticated user creates a project workspace via FastAPI.
+  - Rust `sdlc-sandboxd` executes isolated `pytest` and `cargo test` runs inside ephemeral `--network=none` containers with verified timeout and memory caps.
 
 ---
 
-## 4. Team Ownership Matrix (Group No. 35)
+### Sprint 2: LangGraph Orchestrator, LLM Backend & Upstream Planning (Dec 8 – Dec 15, 2026)
+- **Primary Focus:** Build the state machine engine, multi-provider LLM abstraction, and Agents 1–3 producing verified specs.
+- **Deliverables:**
+  - Implement LangChain / LiteLLM router (Google Gemini, OpenAI, Claude, local Ollama) with fallback and `llm_invocations` token/cost tracking.
+  - Build LangGraph `StateGraph` with PostgreSQL durable checkpointing (`AsyncPostgresSaver`) and typed `SDLCState`.
+  - Implement Git Artefact Repository manager (versioning `v1, v2`, SHA-256 hashing, Git commits) + `traceability_links` ingestion.
+  - Implement **Agent 1 (Product & Business Analysis)** producing structured `BRDOutput`.
+  - Implement **Agent 2 (Requirements Engineering)** generating `SRSOutput` (`REQ-*`, `NFR-*`, `AC-*`).
+  - Implement **Agent 3 (Solution Architecture)** generating architecture specs, ADRs, interface contracts (`openapi.yaml`), and `TASK-*` DAG.
+  - Enforce **Gates 1–4** (Pydantic schema checks, referential integrity, and topological DAG acyclic verification).
+- **Exit Milestone (`M2` — Target: Dec 15, 2026):**
+  - User submits Product Vision; LangGraph advances through Phases 1–4 producing verified, versioned BRD, SRS, Architecture, and an acyclic `TASK-*` dependency graph saved in PostgreSQL + Git.
 
-Aligned with Weeks 7 & 8 of `Report SPI-1.pdf`:
+---
 
-| Student (Roll No.) | Primary Ownership Areas | Key Deliverables |
+### Sprint 3: Downstream Execution, Next.js UI & Real-Time Streaming (Dec 16 – Dec 22, 2026)
+- **Primary Focus:** Implement code generation, quality testing, human approval, and the Next.js dashboard.
+- **Deliverables:**
+  - Implement `schedule_next_task` topological task scheduler.
+  - Implement **Agent 4 (Implementation & Integration)** generating Python/Rust source code and committing via Git Tool Gateway.
+  - Implement **Gate 5** (sandbox compile, `ruff`/`clippy`, regex secret scanner, unit smoke check).
+  - Implement **Agent 5 (Quality Engineering)** generating automated tests from acceptance criteria and emitting `VerificationEvidence` (`PASS`/`FAIL`) + `DefectReport`.
+  - Implement **Gate 6** rework routing (Code Defect $\rightarrow$ Implementation; Design Defect $\rightarrow$ Architecture) with max-retry limits.
+  - Implement LangGraph `interrupt()` at **Gate 7 (Human Approval Gate)** and **Agent 6 (Release & DevOps)** packaging.
+  - Scaffold Next.js + TypeScript + Tailwind CSS + `shadcn/ui` frontend.
+  - Implement FastAPI WebSocket broker (`/ws/projects/{id}`) streaming live container stdout/stderr and stage updates to the dashboard.
+  - Build Pipeline Stepper, Artefact Viewer, and Human Approval Modal.
+- **Exit Milestone (`M3` — Target: Dec 22, 2026):**
+  - End-to-end execution from vision through code generation and QA verification, pausing at Gate 7 for human sign-off on the Next.js dashboard, then building verified release package.
+
+---
+
+### Sprint 4: Full E2E Benchmarking, Traceability & Sponsor Review (Dec 23 – Dec 28, 2026)
+- **Primary Focus:** Rigorous validation, controlled scenario benchmarks, and industry mentor presentation.
+- **Deliverables:**
+  - Build the **Traceability Matrix & Linked-Chain Graph** view on the dashboard (`REQ -> ADR -> TASK -> Commit -> TC -> Evidence`).
+  - Run full automated test suites (`pytest`, `cargo test`, `Vitest`).
+  - Execute controlled benchmark evaluations:
+    - **EVAL-A:** Customer Feedback Capability (Synopsis §14 Case Study).
+    - **EVAL-B:** Auth & Product Catalog CRUD API (`Report SPI-1.pdf` p. 12).
+    - **EVAL-C:** Rust + Python Memory-Safe Log Analyzer.
+    - **EVAL-D:** Deliberate Defect Injection & Automated Rework Loop.
+  - Calculate empirical metrics: **Lifecycle Completion Rate (`LCR`)**, **Traceability Coverage (`TCov`)**, **Task-Completion Rate (`TCR`)**, and **Coordination Effort Reduction (`CER`)**.
+  - Present working prototype demonstration to **Talakunchi Networks Private Limited** mentor for formal sign-off.
+- **Exit Milestone (`M4` — Target: Dec 28, 2026):**
+  - All benchmark scenarios pass with $\ge 85\%$ completion rate and 100% traceability coverage; sponsor review complete.
+
+---
+
+### Final Delivery Sprint: Freeze, Black Book & Viva Prep (Dec 29 – Dec 30, 2026)
+- **Primary Focus:** Code freeze, academic report compilation, and final project submission.
+- **Deliverables:**
+  - Code freeze and Git release tag `v1.0.0-final`.
+  - Verify clean, zero-configuration local launch via `docker compose up`.
+  - Finalize MSBTE Final Year Project Report ("Black Book"), binding all architecture diagrams, screenshots, benchmark graphs, and the Talakunchi Networks sponsorship letter.
+  - Prepare capstone presentation slides and live demonstration script.
+- **Exit Milestone (`M5` — Hard Deadline: Dec 30, 2026):**
+  - **Complete project, code, documentation, and evaluation officially submitted on 30 December 2026.**
+
+---
+
+## 4. Team Ownership & Daily Responsibilities (Dec 1 – Dec 30)
+
+| Member | Primary Modules | Daily Ownership & Accountability |
 |---|---|---|
-| **Furange Ajinkya Nitesh** (`2413`) | Orchestration, FastAPI Backend & Rust Sandbox | LangGraph `StateGraph`, checkpointer, FastAPI REST/WS server, JWT auth, Rust `sdlc-sandboxd`, Python/Rust Docker images |
-| **Pawar Avika Vinod** (`2450`) | Agent Workflows & Next.js Dashboard | Prompt engineering & schemas for Agents 1–6, Next.js + TypeScript + Tailwind/shadcn UI views, WebSocket log terminal, Vitest |
-| **Durge Samruddhi Rajesh** (`2467`) | System Architecture, Validation Gates & Docs | Gate 1–7 validator rules, DAG scheduler, OpenAPI/traceability contracts, `docs/` maintenance, Final Black Book report coordination |
-| **Gupta Vaiza Babulal** (`2528`) | Shared Context, DB/Git Repo & Evaluation | PostgreSQL/Alembic models, Git Artefact Repository, Traceability coverage engine, `pytest` / security suites, EVAL-A..D benchmarking |
+| **Furange Ajinkya Nitesh** (`2413`) | LangGraph Orchestrator, FastAPI Backend & Rust Runner | Days 1–7: FastAPI auth & Rust sandbox runner.<br>Days 8–15: LangGraph state machine & checkpoints.<br>Days 16–22: WebSocket server & Gate 7 HITL.<br>Days 23–30: E2E runner & final deployment packaging. |
+| **Pawar Avika Vinod** (`2450`) | Specialist Agents & Next.js Observability Dashboard | Days 1–7: Next.js + Tailwind scaffold & LiteLLM test.<br>Days 8–15: Agents 1–3 prompt templates & Pydantic output.<br>Days 16–22: Agents 4–6, WebSocket terminal & approval UI.<br>Days 23–30: Traceability graph UI & demo walkthrough. |
+| **Durge Samruddhi Rajesh** (`2467`) | Validation Gates, DAG Scheduling & Project Documentation | Days 1–7: Monorepo standards & initial gate models.<br>Days 8–15: Gates 1–4 validators & DAG topological scheduler.<br>Days 16–22: Gate 5 & 6 validators, clippy/ruff & secret scanner.<br>Days 23–30: Black Book report compilation & viva slides. |
+| **Gupta Vaiza Babulal** (`2528`) | PostgreSQL DB, Git Artefact Repo & Evaluation Benchmarks | Days 1–7: Docker PostgreSQL, SQLAlchemy models & Alembic.<br>Days 8–15: Git versioning repository manager & SHA-256 hashes.<br>Days 16–22: Traceability SQL engine & `pytest` integration suite.<br>Days 23–30: Benchmark suites EVAL-A..D & empirical KPI calculation. |
 
 ---
 
-## 5. Project Risk Register & Mitigations
+## 5. Daily Standup & Risk Containment Policy
 
-Expanded from Week 8 of `Report SPI-1.pdf`:
-
-| Risk ID | Risk Description | Likelihood | Impact | Mitigation Strategy |
-|---|---|---|---|---|
-| **RSK-01** | **LLM API Rate Limits, Latency, or Quota Exhaustion** | High | High | Multi-provider LiteLLM router with automatic fallback to local **Ollama** (`qwen2.5-coder` / `llama3.1`) plus cached replay cassettes for automated tests. |
-| **RSK-02** | **Inconsistent / Malformed Agent Outputs** | Medium | High | Strict Pydantic v2 structured output enforcement, low temperatures (`0.1–0.3`), automated Validation Gates 2–6, and targeted self-repair retries. |
-| **RSK-03** | **Infinite Rework Loops / Token Burn** | Medium | High | Hard circuit breaker (`max_retries = 3`) escalating cleanly to `HUMAN_ESCALATION` with token-usage counters visible on dashboard. |
-| **RSK-04** | **RAM / Storage Bottlenecks on 8–16 GB Host** | Medium | Medium | Lightweight Rust sandbox supervisor (`< 30 MB` RSS), slim Alpine/Bookworm images, ephemeral container auto-destruction, and strict `512 MB–1 GB` container caps. |
-| **RSK-05** | **Unsafe Generated Code Execution** | Low | Critical | Fail-closed Rust Tool Gateway, `--network=none`, `--cap-drop=ALL`, non-root UID, and secret scanner before commits. |
-| **RSK-06** | **Integration Drift Between Team Modules** | Medium | Medium | Frozen API & JSON schemas in `docs/08` and `docs/09`, weekly integration merges, and shared `docker-compose.yml` testing. |
+Because the timeline is compressed to **30 days**:
+1. **Daily 15-Minute Standup:** Every morning at 09:30 AM, each member answers:
+   - What did I complete yesterday?
+   - What will I complete today?
+   - Any blockers?
+2. **Immediate Blocker Escalation:** Any technical blocker unresolved for $> 4\text{ hours}$ must be escalated to the Buddy Pair partner or team leads.
+3. **Daily Git PR Integration:** Work is merged into `main` daily through small, reviewed pull requests to avoid end-of-project integration disasters.
 
 ---
 
 ## 6. Document Navigation
 
-- Proceed to [14_Decision_Records.md](./14_Decision_Records.md) for the formal Architecture Decision Records (`ADR-001` through `ADR-008`) explaining every technology choice.
+- Proceed to [15_Learning_Plan.md](./15_Learning_Plan.md) for the accelerated, parallelized upskilling schedule.
+- Proceed to [14_Decision_Records.md](./14_Decision_Records.md) for the architecture decisions underpinning this schedule.

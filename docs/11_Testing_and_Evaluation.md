@@ -105,7 +105,7 @@ Recorded per run from `llm_invocations` and `sandbox_executions`:
 
 ## 6. Comparative Evaluation Protocol (Baseline vs. Platform)
 
-During Phase 5 (Feb–Mar 2027), Group 35 conducts a controlled comparison on **EVAL-A** and **EVAL-B**:
+During Sprint 4 (Dec 23 – Dec 28, 2026), Group 35 conducts a controlled comparison on **EVAL-A** and **EVAL-B**:
 1. **Run 1 (Disconnected AI Baseline):** One team member executes the scenario using standalone chat prompts (manually transferring vision $\rightarrow$ requirements $\rightarrow$ architecture $\rightarrow$ code $\rightarrow$ tests $\rightarrow$ manual Docker test execution), logging time, manual copy-paste count (`MCE`), and traceability gaps.
 2. **Run 2 (Multi-Agent SDLC Platform):** Submit the identical product vision to the platform across 3 repeated runs (testing both Cloud LLM and Ollama fallback) and record all automated KPIs from `GET /api/v1/runs/{run_id}/metrics`.
 3. **Result Compilation:** Tabulate comparative findings (tables + charts) for the Final Year Project Report ("Black Book") and Capstone Viva.

@@ -35,7 +35,7 @@ The **Multi-Agent AI Software Development Life Cycle** project addresses these c
 ### 2.1 Academic Affiliation
 This project serves as the Final Year Capstone Project for Group No. 35 in the Department of Computer Engineering at **Vidyavardhini's Bhausaheb Vartak Polytechnic**, affiliated with the **Maharashtra State Board of Technical Education (MSBTE)**:
 - **Semester 5 (`SPI - 315003`: Seminar and Project Initiation Course):** Literature survey, gap analysis, problem formulation, SRS baseline, system architecture, resource/risk allocation, milestone planning, and project diary documentation (documented in [`Semester 5 documents/Report SPI-1.pdf`](../Semester%205%20documents/Report%20SPI-1.pdf) and [`Multi-Agent_AI_Software_Development_Team_Synopsis(1).docx`](../Semester%205%20documents/Multi-Agent_AI_Software_Development_Team_Synopsis%281%29.docx)).
-- **Semester 6 (Final Year Capstone Execution, Dec 2026 – Mar 2027):** Full prototype implementation, integration, controlled evaluation, benchmarking, and final dissertation defense.
+- **Semester 6 (Final Year Capstone Execution, Dec 1 – Dec 30, 2026):** Accelerated prototype implementation, integration, controlled evaluation, benchmarking, and final project defense by **30 December 2026**.
 
 *(Note on naming evolution: The Semester 5 synopsis used "Multi-Agent AI Software Development Team" as a working title while noting final confirmation before submission; the Semester 5 SPI-1 Report and Sponsorship Letter standardized on **"Multi-Agent AI Software Development Life Cycle"**.)*
 
@@ -51,7 +51,7 @@ This project serves as the Final Year Capstone Project for Group No. 35 in the D
 ### 2.3 Industry Sponsorship
 The project is formally sponsored and mentored by **Talakunchi Networks Private Limited** (10th Floor, Suvidha Square, Swami Vivekananda Road, Amboli, Andheri West, Mumbai – 400058; `www.talakunchi.com`), under the authorization of **Vishal Shah (Chief Executive Officer)** (letter dated 28th September 2026).
 - **Mentorship Scope:** Technical mentorship, architecture reviews, industry SDLC alignment, and evaluation guidance.
-- **Duration Note:** The sponsorship letter records the project window as `17 August 2026 – 30 March 2026`. Given Academic Year `2026–2027` and Semester 5 initiation in August 2026, `30 March 2026` reflects a clerical year typo for **`30 March 2027`**, matching the Semester 6 completion schedule in [13_Implementation_Roadmap.md](./13_Implementation_Roadmap.md).
+- **Duration Note:** The sponsorship letter records the project window as `17 August 2026 – 30 March 2026`. Given the accelerated academic milestone and the team's confirmed deadline of **30 December 2026**, all prototype deliverables, benchmarking, and defense materials are completed by **30 December 2026**, matching [13_Implementation_Roadmap.md](./13_Implementation_Roadmap.md).
 
 ---
 
@@ -116,7 +116,7 @@ Based on the literature survey conducted in Semester 5 (`Report SPI-1.pdf` Secti
 
 ## 5. Expected Outcomes & Deliverables
 
-Upon completion of the Final Year prototype in March 2027, the project delivers:
+Upon completion of the Final Year prototype on 30 December 2026, the project delivers:
 
 1. **Working Multi-Agent SDLC Platform:** Full-stack application coordinating all six specialised agents across seven lifecycle phases from a single product vision prompt.
 2. **Structured, Versioned Artefact Pipeline:** Automatic generation and Git-backed versioning of Project Briefs, BRDs, SRS documents, System Architecture specs, ADRs, Interface Contracts, Work Items, Source Code, Test Cases, Verification Reports, and Release Packages.

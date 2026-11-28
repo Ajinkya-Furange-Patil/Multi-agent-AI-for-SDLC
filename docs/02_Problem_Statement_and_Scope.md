@@ -46,7 +46,7 @@ From the Semester 5 comparative evaluation of **MetaGPT**, **CrewAI**, **AutoGen
 
 ## 3. Project Scope & System Boundaries
 
-Because this is a **Final Year Diploma Capstone Prototype** executed by a 4-member student team over an academic year (Aug 2026 – Mar 2027) on standard development hardware (8–16 GB RAM), **strict scoping is essential** to achieve depth, reliability, and verifiable results rather than shallow breadth.
+Because this is a **Final Year Diploma Capstone Prototype** executed by a 4-member student team targeting final project delivery by **30 December 2026** on standard development hardware (8–16 GB RAM), **strict scoping is essential** to achieve depth, reliability, and verifiable results rather than shallow breadth.
 
 ### 3.1 In-Scope Capabilities (Delivered in Final Prototype)
 
