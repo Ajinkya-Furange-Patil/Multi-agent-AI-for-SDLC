@@ -61,6 +61,7 @@ All engineering, architectural, operational, and governance specifications for t
 | [12_Development_Guidelines.md](./docs/12_Development_Guidelines.md) | **Development Guidelines** | Monorepo layout, Python/Rust/TypeScript coding standards, Git branching & commit conventions, PR checklist, environment setup, and team workflow |
 | [13_Implementation_Roadmap.md](./docs/13_Implementation_Roadmap.md) | **Implementation Roadmap** | Continuity from Semester 5 (SPI-315003) into Semester 6 (Dec 2026 – Mar 2027), phased sprint breakdown, team ownership, milestones, and risk register |
 | [14_Decision_Records.md](./docs/14_Decision_Records.md) | **Architecture Decision Records** | Formal ADRs documenting rationale, alternatives, and trade-offs for LangGraph, Rust+Python+Docker, PostgreSQL+Git, Next.js+Tailwind, LiteLLM, and JWT |
+| [15_Learning_Plan.md](./docs/15_Learning_Plan.md) | **Team Learning & Upskilling Plan** | Individual & shared learning roadmap for all 4 team members, syllabus, PoCs, and 2-week ramp-up schedule |
 
 ---
 
