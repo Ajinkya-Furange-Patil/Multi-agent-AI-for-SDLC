@@ -62,6 +62,7 @@ All engineering, architectural, operational, and governance specifications for t
 | [13_Implementation_Roadmap.md](./docs/13_Implementation_Roadmap.md) | **Implementation Roadmap** | Continuity from Semester 5 (SPI-315003) into the accelerated December 2026 implementation sprint (final deadline 30 December 2026), team ownership, milestones, and risk register |
 | [14_Decision_Records.md](./docs/14_Decision_Records.md) | **Architecture Decision Records** | Formal ADRs documenting rationale, alternatives, and trade-offs for LangGraph, Rust+Python+Docker, PostgreSQL+Git, Next.js+Tailwind, LiteLLM, and JWT |
 | [15_Learning_Plan.md](./docs/15_Learning_Plan.md) | **Team Learning & Upskilling Plan** | Individual & shared learning roadmap for all 4 team members, syllabus, PoCs, and 2-week ramp-up schedule |
+| [16_Implementation_and_Validation_Plan.md](./docs/16_Implementation_and_Validation_Plan.md) | **Implementation & Validation Plan** | Phase-by-phase build blueprint (Phases 0–5), module layouts, validation checklists, dependency map, and team ownership matrix |
 
 ---
 
